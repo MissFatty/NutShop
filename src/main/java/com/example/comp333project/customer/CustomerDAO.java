@@ -1,4 +1,6 @@
-package com.example.comp333project;
+package com.example.comp333project.customer;
+
+import com.example.comp333project.DataBaseConnection;
 
 import java.sql.*;
 import java.util.ArrayList;
