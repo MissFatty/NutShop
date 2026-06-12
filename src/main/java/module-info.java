@@ -12,4 +12,8 @@ module com.example.comp333project {
 
     opens com.example.comp333project to javafx.fxml;
     exports com.example.comp333project;
+    exports com.example.comp333project.product;
+    opens com.example.comp333project.product to javafx.fxml;
+    exports com.example.comp333project.customer;
+    opens com.example.comp333project.customer to javafx.fxml;
 }

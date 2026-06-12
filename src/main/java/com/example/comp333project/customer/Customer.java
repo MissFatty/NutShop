@@ -1,4 +1,4 @@
-package com.example.comp333project;
+package com.example.comp333project.customer;
 
 import java.time.LocalDate;
 
