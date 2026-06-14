@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+
+<BorderPane style="-fx-background-color: #1A1A1A;"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.comp333project.HelloController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12"
+              style="-fx-background-color: #78081C; -fx-border-color: #D4AF37; -fx-border-width: 0 0 3 0;">
+            <padding>
+                <Insets bottom="14" left="24" right="24" top="14" />
+            </padding>
+            <Label style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #D4AF37; -fx-letter-spacing: 2px;"
+                   text="&#x2756;  SALES MANAGEMENT SYSTEM" />
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane fx:id="mainTabPane"
+                 tabClosingPolicy="UNAVAILABLE"
+                 style="-fx-background-color: #C5A059; -fx-tab-min-width: 140px;">
+
+            <Tab text="👤  Customers">
+                <fx:include source="customer.fxml" />
+            </Tab>
+
+            <Tab text="🗂  Categories">
+                <fx:include source="category.fxml" />
+            </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>
