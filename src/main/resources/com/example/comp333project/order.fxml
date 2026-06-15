@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #C5A059;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.comp333project.order.OrderController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-background-color: #78081C; -fx-border-color: #D4AF37; -fx-border-width: 0 0 2 0;">
+            <padding>
+                <Insets bottom="16" left="20" right="20" top="16" />
+            </padding>
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;" text="ORDER MANAGEMENT" />
+            <Region HBox.hgrow="ALWAYS" />
+            <TextField fx:id="searchField" prefWidth="260" promptText="Search by order ID, customer or status..." style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A; -fx-prompt-text-fill: #757575; -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" />
+            <Button onAction="#onSearch" style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="Search" />
+            <Button onAction="#onRefresh" style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="Refresh" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="16">
+            <padding>
+                <Insets bottom="16" left="20" right="20" top="16" />
+            </padding>
+
+            <!-- ORDER FORM -->
+            <VBox spacing="14" style="-fx-background-color: #78081C; -fx-border-color: #D4AF37; -fx-border-radius: 12; -fx-background-radius: 12;">
+                <padding>
+                    <Insets bottom="20" left="20" right="20" top="20" />
+                </padding>
+                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 16px; -fx-font-weight: bold; -fx-border-color: transparent transparent #C5A059 transparent; -fx-border-width: 0 0 1 0; -fx-padding: 0 0 6 0;" text="Order Details" />
+
+                <GridPane hgap="24" vgap="14">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="110" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints minWidth="110" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                    </rowConstraints>
+
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold;" text="Order ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="idField" editable="false" style="-fx-background-color: #E5E7EB; -fx-text-fill: #4B5563; -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold;" text="Order Status:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                    <ComboBox fx:id="orderStatusCombo" prefWidth="1000" promptText="Select status..." style="-fx-background-color: #FFFFFF; -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold;" text="Customer ID:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="customerIdField" promptText="Enter customer ID..." style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A; -fx-prompt-text-fill: #9CA3AF; -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold;" text="Employee ID:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                    <TextField fx:id="employeeIdField" promptText="Enter employee ID..." style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A; -fx-prompt-text-fill: #9CA3AF; -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                </GridPane>
+
+                <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 10 0 0 0;">
+                    <Button onAction="#onInsertOrder" style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 16;" text="INSERT NEW" />
+                    <Button onAction="#onUpdateOrder" style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 16;" text="UPDATE RECORD" />
+                    <Button onAction="#onDeleteOrder" style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 16;" text="DELETE" />
+                    <Button onAction="#onClear" style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 16;" text="CLEAR FIELDS" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label fx:id="statusLabel" style="-fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 13px;" />
+                </HBox>
+            </VBox>
+
+            <!-- ORDERS TABLE -->
+            <VBox spacing="10" style="-fx-background-color: #78081C; -fx-border-color: #D4AF37; -fx-border-radius: 12; -fx-background-radius: 12;" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets bottom="16" left="16" right="16" top="16" />
+                </padding>
+                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 16px; -fx-font-weight: bold;" text="Orders Database View" />
+                <ScrollPane fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                    <TableView fx:id="ordersTable" prefHeight="200" style="-fx-background-color: #2A2F35; -fx-control-inner-background: #2A2F35; -fx-table-cell-border-color: #4B5563;">
+                        <columns>
+                            <TableColumn fx:id="idColumn" prefWidth="80" text="Order ID">
+                                <cellValueFactory><PropertyValueFactory property="id" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="customerIdColumn" prefWidth="110" text="Customer ID">
+                                <cellValueFactory><PropertyValueFactory property="customerId" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="employeeIdColumn" prefWidth="110" text="Employee ID">
+                                <cellValueFactory><PropertyValueFactory property="employeeId" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="orderDateColumn" prefWidth="140" text="Order Date">
+                                <cellValueFactory><PropertyValueFactory property="orderDate" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="orderStatusColumn" prefWidth="130" text="Status">
+                                <cellValueFactory><PropertyValueFactory property="orderStatus" /></cellValueFactory>
+                            </TableColumn>
+                        </columns>
+                    </TableView>
+                </ScrollPane>
+            </VBox>
+
+            <!-- ORDER ITEMS FORM -->
+            <VBox spacing="14" style="-fx-background-color: #78081C; -fx-border-color: #D4AF37; -fx-border-radius: 12; -fx-background-radius: 12;">
+                <padding>
+                    <Insets bottom="20" left="20" right="20" top="20" />
+                </padding>
+                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 16px; -fx-font-weight: bold; -fx-border-color: transparent transparent #C5A059 transparent; -fx-border-width: 0 0 1 0; -fx-padding: 0 0 6 0;" text="Order Item Details" />
+
+                <GridPane hgap="24" vgap="14">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="110" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints minWidth="110" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                    </rowConstraints>
+
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold;" text="Item ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="orderItemIdField" editable="false" style="-fx-background-color: #E5E7EB; -fx-text-fill: #4B5563; -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold;" text="Order ID:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                    <TextField fx:id="itemOrderIdField" promptText="Enter order ID..." style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A; -fx-prompt-text-fill: #9CA3AF; -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold;" text="Product ID:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="productIdField" promptText="Enter product ID..." style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A; -fx-prompt-text-fill: #9CA3AF; -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold;" text="Quantity:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                    <TextField fx:id="quantityField" promptText="Enter quantity..." style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A; -fx-prompt-text-fill: #9CA3AF; -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold;" text="Price Per Item:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField fx:id="pricePerItemField" promptText="Enter price..." style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A; -fx-prompt-text-fill: #9CA3AF; -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                </GridPane>
+
+                <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 10 0 0 0;">
+                    <Button onAction="#onInsertItem" style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 16;" text="ADD ITEM" />
+                    <Button onAction="#onDeleteItem" style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 16;" text="DELETE ITEM" />
+                </HBox>
+            </VBox>
+
+            <!-- ORDER ITEMS TABLE -->
+            <VBox spacing="10" style="-fx-background-color: #78081C; -fx-border-color: #D4AF37; -fx-border-radius: 12; -fx-background-radius: 12;" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets bottom="16" left="16" right="16" top="16" />
+                </padding>
+                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 16px; -fx-font-weight: bold;" text="Order Items (select an order above to view its items)" />
+                <ScrollPane fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                    <TableView fx:id="orderItemsTable" prefHeight="200" style="-fx-background-color: #2A2F35; -fx-control-inner-background: #2A2F35; -fx-table-cell-border-color: #4B5563;">
+                        <columns>
+                            <TableColumn fx:id="orderItemIdColumn" prefWidth="80" text="Item ID">
+                                <cellValueFactory><PropertyValueFactory property="orderItemId" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="itemOrderIdColumn" prefWidth="90" text="Order ID">
+                                <cellValueFactory><PropertyValueFactory property="orderId" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="productIdColumn" prefWidth="100" text="Product ID">
+                                <cellValueFactory><PropertyValueFactory property="productId" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="quantityColumn" prefWidth="90" text="Quantity">
+                                <cellValueFactory><PropertyValueFactory property="quantity" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="pricePerItemColumn" prefWidth="130" text="Price Per Item">
+                                <cellValueFactory><PropertyValueFactory property="pricePerItem" /></cellValueFactory>
+                            </TableColumn>
+                        </columns>
+                    </TableView>
+                </ScrollPane>
+            </VBox>
+
+        </VBox>
+    </center>
+</BorderPane>

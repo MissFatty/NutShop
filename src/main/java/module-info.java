@@ -21,4 +21,15 @@ module com.example.comp333project {
 
     exports com.example.comp333project.category;
     opens com.example.comp333project.category to javafx.fxml;
+
+    exports com.example.comp333project.order;
+    opens com.example.comp333project.order to javafx.fxml;
+
+    exports com.example.comp333project.payment;
+    opens com.example.comp333project.payment to javafx.fxml;
+
+    exports com.example.comp333project.employee;
+    opens com.example.comp333project.employee to javafx.fxml;
+
+
 }
