@@ -36,6 +36,18 @@
                 <fx:include source="category.fxml" />
             </Tab>
 
+            <Tab text="📦  Orders">
+                <fx:include source="order.fxml" />
+            </Tab>
+
+            <Tab text="💳  Payments">
+                <fx:include source="payment.fxml" />
+            </Tab>
+
+            <Tab text="👷  Employees">
+                <fx:include source="employee.fxml" />
+            </Tab>
+
         </TabPane>
     </center>
 
