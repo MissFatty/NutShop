@@ -46,6 +46,16 @@
 
             <Tab text="🔗  Supplier Products">
                 <fx:include source="supplierproduct.fxml" />
+            <Tab text="📦  Orders">
+                <fx:include source="order.fxml" />
+            </Tab>
+
+            <Tab text="💳  Payments">
+                <fx:include source="payment.fxml" />
+            </Tab>
+
+            <Tab text="👷  Employees">
+                <fx:include source="employee.fxml" />
             </Tab>
 
         </TabPane>
@@ -53,3 +63,4 @@
 
 </BorderPane>
 
+</BorderPane>

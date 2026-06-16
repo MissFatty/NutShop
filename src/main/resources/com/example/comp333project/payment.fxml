@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #C5A059;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.comp333project.payment.PaymentController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-background-color: #78081C; -fx-border-color: #D4AF37; -fx-border-width: 0 0 2 0;">
+            <padding>
+                <Insets bottom="16" left="20" right="20" top="16" />
+            </padding>
+
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF; -fx-letter-spacing: 1px;" text="PAYMENT MANAGEMENT" />
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <TextField fx:id="searchField" prefWidth="260" promptText="Search by order ID, method or amount..." style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A; -fx-prompt-text-fill: #757575; -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" />
+
+            <Button onAction="#onSearch" style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="Search" />
+
+            <Button onAction="#onRefresh" style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="Refresh" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="16">
+            <padding>
+                <Insets bottom="16" left="20" right="20" top="16" />
+            </padding>
+
+            <VBox spacing="14" style="-fx-background-color: #78081C; -fx-border-color: #D4AF37; -fx-border-radius: 12; -fx-background-radius: 12;">
+                <padding>
+                    <Insets bottom="20" left="20" right="20" top="20" />
+                </padding>
+
+                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 16px; -fx-font-weight: bold; -fx-border-color: transparent transparent #C5A059 transparent; -fx-border-width: 0 0 1 0; -fx-padding: 0 0 6 0;" text="Payment Details" />
+
+                <GridPane hgap="24" vgap="14">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="110" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints minWidth="110" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                    </rowConstraints>
+
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold;" text="Payment ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="idField" editable="false" style="-fx-background-color: #E5E7EB; -fx-text-fill: #4B5563; -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold;" text="Order ID:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                    <TextField fx:id="orderIdField" promptText="Enter order ID..." style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A; -fx-prompt-text-fill: #9CA3AF; -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold;" text="Amount (₪):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="amountField" promptText="Enter payment amount..." style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A; -fx-prompt-text-fill: #9CA3AF; -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold;" text="Payment Method:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                    <ComboBox fx:id="paymentMethodCombo" prefWidth="1000" promptText="Select method..." style="-fx-background-color: #FFFFFF; -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                </GridPane>
+
+                <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 10 0 0 0;">
+                    <Button onAction="#onInsert" style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 16;" text="INSERT NEW" />
+
+                    <Button onAction="#onUpdate" style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 16;" text="UPDATE RECORD" />
+
+                    <Button onAction="#onDelete" style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 16;" text="DELETE" />
+
+                    <Button onAction="#onClear" style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 16;" text="CLEAR FIELDS" />
+
+                    <Region HBox.hgrow="ALWAYS" />
+
+                    <Label fx:id="statusLabel" style="-fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 13px;" />
+                </HBox>
+            </VBox>
+
+            <VBox spacing="10" style="-fx-background-color: #78081C; -fx-border-color: #D4AF37; -fx-border-radius: 12; -fx-background-radius: 12;" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets bottom="16" left="16" right="16" top="16" />
+                </padding>
+
+                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 16px; -fx-font-weight: bold;" text="Payments Database View" />
+
+                <ScrollPane fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                    <TableView fx:id="paymentsTable" prefHeight="300" style="-fx-background-color: #2A2F35; -fx-control-inner-background: #2A2F35; -fx-table-cell-border-color: #4B5563;">
+                        <columns>
+                            <TableColumn fx:id="idColumn" prefWidth="90" text="Payment ID">
+                                <cellValueFactory><PropertyValueFactory property="id" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="orderIdColumn" prefWidth="90" text="Order ID">
+                                <cellValueFactory><PropertyValueFactory property="orderId" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="amountColumn" prefWidth="130" text="Amount (₪)">
+                                <cellValueFactory><PropertyValueFactory property="amount" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="paymentMethodColumn" prefWidth="140" text="Payment Method">
+                                <cellValueFactory><PropertyValueFactory property="paymentMethod" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="transactionDateColumn" prefWidth="180" text="Transaction Date">
+                                <cellValueFactory><PropertyValueFactory property="transactionDate" /></cellValueFactory>
+                            </TableColumn>
+                        </columns>
+                    </TableView>
+                </ScrollPane>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
+
