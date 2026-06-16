@@ -27,6 +27,7 @@ module com.example.comp333project {
 
     exports com.example.comp333project.supplierproduct;
     opens com.example.comp333project.supplierproduct to javafx.fxml;
+
     exports com.example.comp333project.order;
     opens com.example.comp333project.order to javafx.fxml;
 
@@ -36,5 +37,7 @@ module com.example.comp333project {
     exports com.example.comp333project.employee;
     opens com.example.comp333project.employee to javafx.fxml;
 
+    exports com.example.comp333project.review;
+    opens com.example.comp333project.review to javafx.fxml;
 
 }
