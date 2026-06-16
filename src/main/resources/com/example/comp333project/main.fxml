@@ -36,7 +36,20 @@
                 <fx:include source="category.fxml" />
             </Tab>
 
+            <Tab text="🏭  Suppliers">
+                <fx:include source="supplier.fxml" />
+            </Tab>
+
+            <Tab text="📦  Products">
+                <fx:include source="product.fxml" />
+            </Tab>
+
+            <Tab text="🔗  Supplier Products">
+                <fx:include source="supplierproduct.fxml" />
+            </Tab>
+
         </TabPane>
     </center>
 
 </BorderPane>
+
