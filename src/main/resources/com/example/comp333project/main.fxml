@@ -67,6 +67,14 @@
                 <fx:include source="employee.fxml" />
             </Tab>
 
+            <Tab text="🛒  Purchases">
+                <fx:include source="purchase.fxml" />
+            </Tab>
+
+            <Tab text="📋  Purchase Items">
+                <fx:include source="purchaseItems.fxml" />
+            </Tab>
+
 
         </TabPane>
     </center>
