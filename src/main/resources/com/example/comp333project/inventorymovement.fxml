@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #C5A059;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.comp333project.inventorymovement.InventoryMovementController">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12"
+              style="-fx-background-color: #78081C; -fx-border-color: #D4AF37; -fx-border-width: 0 0 2 0;">
+            <padding><Insets bottom="16" left="20" right="20" top="16"/></padding>
+            <Label text="INVENTORY MOVEMENT"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" prefWidth="280"
+                       promptText="Search product, employee, warehouse, type..."
+                       style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A;
+                           -fx-border-color: #C5A059; -fx-border-radius: 6;
+                           -fx-background-radius: 6; -fx-font-size: 13px;"/>
+            <Button text="Search" onAction="#onSearch"
+                    style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF;
+                        -fx-font-weight: bold; -fx-background-radius: 6;
+                        -fx-cursor: hand; -fx-padding: 8 18;"/>
+            <Button text="Refresh" onAction="#onRefresh"
+                    style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF;
+                        -fx-font-weight: bold; -fx-background-radius: 6;
+                        -fx-cursor: hand; -fx-padding: 8 18;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                    style="-fx-background-color: #C5A059; -fx-background: #C5A059;">
+            <VBox spacing="18">
+                <padding><Insets bottom="20" left="20" right="20" top="20"/></padding>
+
+                <!-- ══ MOVEMENT FORM CARD ══ -->
+                <VBox spacing="16"
+                      style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
+                         -fx-border-radius: 12; -fx-background-radius: 12;">
+                    <padding><Insets bottom="24" left="24" right="24" top="24"/></padding>
+
+                    <Label text="Record New Movement"
+                           style="-fx-text-fill: #FFFFFF; -fx-font-size: 17px; -fx-font-weight: bold;
+                             -fx-border-color: transparent transparent #C5A059 transparent;
+                             -fx-border-width: 0 0 1 0; -fx-padding: 0 0 8 0;"/>
+
+                    <GridPane hgap="28" vgap="18">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="140"/>
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200"/>
+                            <ColumnConstraints minWidth="140"/>
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200"/>
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints minHeight="38"/>
+                            <RowConstraints minHeight="38"/>
+                            <RowConstraints minHeight="38"/>
+                            <RowConstraints minHeight="38"/>
+                            <RowConstraints minHeight="38"/>
+                        </rowConstraints>
+
+                        <!-- Row 0: ID + Date -->
+                        <Label text="Movement ID:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="idField" editable="false"
+                                   style="-fx-background-color: #E5E7EB; -fx-text-fill: #4B5563;
+                                    -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                    -fx-background-radius: 6; -fx-font-size: 13px;"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <Label text="Movement Date:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                        <Label fx:id="movementDateLabel"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-size: 13px;"
+                               GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                        <!-- Row 1: Product + Employee -->
+                        <Label text="Product:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <ComboBox fx:id="productComboBox" maxWidth="Infinity"
+                                  promptText="Select product..."
+                                  style="-fx-background-color: #FFFFFF; -fx-font-size: 13px;
+                                   -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                   -fx-background-radius: 6;"
+                                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                        <Label text="Employee:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                        <ComboBox fx:id="employeeComboBox" maxWidth="Infinity"
+                                  promptText="Select employee..."
+                                  style="-fx-background-color: #FFFFFF; -fx-font-size: 13px;
+                                   -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                   -fx-background-radius: 6;"
+                                  GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                        <!-- Row 2: Warehouse + Movement Type -->
+                        <Label text="Warehouse:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <ComboBox fx:id="warehouseComboBox" maxWidth="Infinity"
+                                  promptText="Select warehouse..."
+                                  style="-fx-background-color: #FFFFFF; -fx-font-size: 13px;
+                                   -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                   -fx-background-radius: 6;"
+                                  GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                        <Label text="Movement Type:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                        <ComboBox fx:id="movementTypeComboBox" maxWidth="Infinity"
+                                  promptText="Sale / Restock / Damage"
+                                  style="-fx-background-color: #FFFFFF; -fx-font-size: 13px;
+                                   -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                   -fx-background-radius: 6;"
+                                  GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+                        <!-- Row 3: Quantity Changed -->
+                        <Label text="Quantity Changed:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                        <TextField fx:id="quantityField"
+                                   promptText="e.g. 50 (Restock) or -2 (Sale/Damage)"
+                                   style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A;
+                                    -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                    -fx-background-radius: 6; -fx-font-size: 13px;"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                        <!-- Row 4: Optional Purchase + Order links -->
+                        <Label text="Related Purchase:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                        <ComboBox fx:id="purchaseComboBox" maxWidth="Infinity"
+                                  promptText="Optional — only for Restock"
+                                  style="-fx-background-color: #FFFFFF; -fx-font-size: 13px;
+                                   -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                   -fx-background-radius: 6;"
+                                  GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                        <Label text="Related Order:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+                        <ComboBox fx:id="orderComboBox" maxWidth="Infinity"
+                                  promptText="Optional — only for Sale"
+                                  style="-fx-background-color: #FFFFFF; -fx-font-size: 13px;
+                                   -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                   -fx-background-radius: 6;"
+                                  GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+                    </GridPane>
+
+                    <!-- BUTTONS -->
+                    <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 6 0 0 0;">
+                        <Button text="RECORD MOVEMENT" onAction="#onInsert"
+                                style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF;
+                                 -fx-font-weight: bold; -fx-font-size: 13px;
+                                 -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 10 20;"/>
+                        <Button text="DELETE" onAction="#onDelete"
+                                style="-fx-background-color: #5C0A15; -fx-text-fill: #FFFFFF;
+                                 -fx-font-weight: bold; -fx-font-size: 13px;
+                                 -fx-background-radius: 8; -fx-border-color: #C5A059;
+                                 -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 10 20;"/>
+                        <Button text="CLEAR" onAction="#onClear"
+                                style="-fx-background-color: #4B5563; -fx-text-fill: #FFFFFF;
+                                 -fx-font-weight: bold; -fx-font-size: 13px;
+                                 -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 10 20;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="statusLabel"
+                               style="-fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- ══ MOVEMENTS TABLE CARD ══ -->
+                <VBox spacing="12"
+                      style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
+                         -fx-border-radius: 12; -fx-background-radius: 12;">
+                    <padding><Insets bottom="24" left="24" right="24" top="24"/></padding>
+
+                    <Label text="Inventory Movements Database View"
+                           style="-fx-text-fill: #FFFFFF; -fx-font-size: 17px; -fx-font-weight: bold;
+                             -fx-border-color: transparent transparent #C5A059 transparent;
+                             -fx-border-width: 0 0 1 0; -fx-padding: 0 0 8 0;"/>
+
+                    <TableView fx:id="movementsTable" prefHeight="360"
+                               style="-fx-background-color: #2A2F35;
+                                 -fx-control-inner-background: #2A2F35;
+                                 -fx-table-cell-border-color: #4B5563;
+                                 -fx-font-size: 13px;">
+                        <columns>
+                            <TableColumn fx:id="idColumn" prefWidth="70" text="ID">
+                                <cellValueFactory><PropertyValueFactory property="movementId"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="productColumn" prefWidth="170" text="Product">
+                                <cellValueFactory><PropertyValueFactory property="productName"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="employeeColumn" prefWidth="160" text="Employee">
+                                <cellValueFactory><PropertyValueFactory property="employeeName"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="warehouseColumn" prefWidth="190" text="Warehouse">
+                                <cellValueFactory><PropertyValueFactory property="warehouseName"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="typeColumn" prefWidth="100" text="Type">
+                                <cellValueFactory><PropertyValueFactory property="movementType"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="quantityColumn" prefWidth="100" text="Qty Δ">
+                                <cellValueFactory><PropertyValueFactory property="quantityChanged"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="dateColumn" prefWidth="130" text="Date">
+                                <cellValueFactory><PropertyValueFactory property="movementDate"/></cellValueFactory>
+                            </TableColumn>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

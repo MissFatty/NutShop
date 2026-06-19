@@ -48,4 +48,7 @@ module com.example.comp333project {
 
     exports com.example.comp333project.purchaseitems;
     opens com.example.comp333project.purchaseitems to javafx.fxml;
+
+    exports com.example.comp333project.inventorymovement;
+    opens com.example.comp333project.inventorymovement to javafx.fxml;
 }
