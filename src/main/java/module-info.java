@@ -31,5 +31,8 @@ module com.example.comp333project {
     exports com.example.comp333project.employee;
     opens com.example.comp333project.employee to javafx.fxml;
 
+    exports com.example.comp333project.warehouse;
+    opens com.example.comp333project.warehouse to javafx.fxml;
+
 
 }
