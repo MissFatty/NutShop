@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #C5A059;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.comp333project.purchaseitems.PurchaseItemsController">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12"
+              style="-fx-background-color: #78081C; -fx-border-color: #D4AF37; -fx-border-width: 0 0 2 0;">
+            <padding><Insets bottom="16" left="20" right="20" top="16"/></padding>
+            <Label text="PURCHASE ITEMS"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" prefWidth="280"
+                       promptText="Search product or purchase ID..."
+                       style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A;
+                           -fx-border-color: #C5A059; -fx-border-radius: 6;
+                           -fx-background-radius: 6; -fx-font-size: 13px;"/>
+            <Button text="Search" onAction="#onSearch"
+                    style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF;
+                        -fx-font-weight: bold; -fx-background-radius: 6;
+                        -fx-cursor: hand; -fx-padding: 8 18;"/>
+            <Button text="Refresh" onAction="#onRefresh"
+                    style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF;
+                        -fx-font-weight: bold; -fx-background-radius: 6;
+                        -fx-cursor: hand; -fx-padding: 8 18;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                    style="-fx-background-color: #C5A059; -fx-background: #C5A059;">
+            <VBox spacing="18">
+                <padding><Insets bottom="20" left="20" right="20" top="20"/></padding>
+
+                <!-- ══ ADD ITEM CARD ══ -->
+                <VBox spacing="16"
+                      style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
+                         -fx-border-radius: 12; -fx-background-radius: 12;">
+                    <padding><Insets bottom="24" left="24" right="24" top="24"/></padding>
+
+                    <Label text="Add Item to Purchase"
+                           style="-fx-text-fill: #FFFFFF; -fx-font-size: 17px; -fx-font-weight: bold;
+                             -fx-border-color: transparent transparent #C5A059 transparent;
+                             -fx-border-width: 0 0 1 0; -fx-padding: 0 0 8 0;"/>
+
+                    <GridPane hgap="28" vgap="18">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="140"/>
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200"/>
+                            <ColumnConstraints minWidth="140"/>
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200"/>
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints minHeight="38"/>
+                            <RowConstraints minHeight="38"/>
+                        </rowConstraints>
+
+                        <!-- Row 0: Purchase + Product -->
+                        <Label text="Purchase:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <ComboBox fx:id="purchaseComboBox" maxWidth="Infinity"
+                                  promptText="Select purchase..."
+                                  style="-fx-background-color: #FFFFFF; -fx-font-size: 13px;
+                                   -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                   -fx-background-radius: 6;"
+                                  GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <Label text="Product:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                        <ComboBox fx:id="productComboBox" maxWidth="Infinity"
+                                  promptText="Select product..."
+                                  style="-fx-background-color: #FFFFFF; -fx-font-size: 13px;
+                                   -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                   -fx-background-radius: 6;"
+                                  GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                        <!-- Row 1: Quantity + Cost -->
+                        <Label text="Quantity:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <TextField fx:id="quantityField" promptText="e.g. 50"
+                                   style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A;
+                                    -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                    -fx-background-radius: 6; -fx-font-size: 13px;"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                        <Label text="Cost Per Item (₪):"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                        <TextField fx:id="costField" promptText="e.g. 14.00"
+                                   style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A;
+                                    -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                    -fx-background-radius: 6; -fx-font-size: 13px;"
+                                   GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+                    </GridPane>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 6 0 0 0;">
+                        <Button text="ADD ITEM" onAction="#onAddItem"
+                                style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF;
+                                 -fx-font-weight: bold; -fx-font-size: 13px;
+                                 -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 10 20;"/>
+                        <Button text="CLEAR" onAction="#onClear"
+                                style="-fx-background-color: #4B5563; -fx-text-fill: #FFFFFF;
+                                 -fx-font-weight: bold; -fx-font-size: 13px;
+                                 -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 10 20;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="statusLabel"
+                               style="-fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- ══ SUB-TABLE: ITEMS FOR SELECTED PURCHASE ══ -->
+                <VBox spacing="14"
+                      style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
+                         -fx-border-radius: 12; -fx-background-radius: 12;">
+                    <padding><Insets bottom="24" left="24" right="24" top="24"/></padding>
+
+                    <Label fx:id="subTableLabel"
+                           text="Select a purchase to view its items"
+                           style="-fx-text-fill: #FFFFFF; -fx-font-size: 16px; -fx-font-weight: bold;
+                             -fx-border-color: transparent transparent #C5A059 transparent;
+                             -fx-border-width: 0 0 1 0; -fx-padding: 0 0 8 0;"/>
+
+                    <!-- Update row -->
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Quantity:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"/>
+                        <TextField fx:id="updateQuantityField" prefWidth="100"
+                                   style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A;
+                                    -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                    -fx-background-radius: 6; -fx-font-size: 13px;"/>
+                        <Label text="Cost Per Item (₪):"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"/>
+                        <TextField fx:id="updateCostField" prefWidth="120"
+                                   style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A;
+                                    -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                    -fx-background-radius: 6; -fx-font-size: 13px;"/>
+                        <Button text="UPDATE ITEM" onAction="#onUpdateItem"
+                                style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF;
+                                 -fx-font-weight: bold; -fx-font-size: 13px;
+                                 -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 10 20;"/>
+                        <Button text="REMOVE ITEM" onAction="#onDeleteItem"
+                                style="-fx-background-color: #5C0A15; -fx-text-fill: #FFFFFF;
+                                 -fx-font-weight: bold; -fx-font-size: 13px;
+                                 -fx-background-radius: 8; -fx-border-color: #C5A059;
+                                 -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 10 20;"/>
+                    </HBox>
+
+                    <TableView fx:id="subTable" prefHeight="200"
+                               style="-fx-background-color: #2A2F35;
+                                 -fx-control-inner-background: #2A2F35;
+                                 -fx-table-cell-border-color: #4B5563;
+                                 -fx-font-size: 13px;">
+                        <columns>
+                            <TableColumn fx:id="subProductCol" prefWidth="260" text="Product">
+                                <cellValueFactory><PropertyValueFactory property="productName"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="subQuantityCol" prefWidth="100" text="Quantity">
+                                <cellValueFactory><PropertyValueFactory property="quantity"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="subCostCol" prefWidth="140" text="Cost/Item (₪)">
+                                <cellValueFactory><PropertyValueFactory property="costPerItem"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="subTotalCol" prefWidth="140" text="Line Total (₪)">
+                                <cellValueFactory><PropertyValueFactory property="totalCost"/></cellValueFactory>
+                            </TableColumn>
+                        </columns>
+                    </TableView>
+
+                    <Label fx:id="totalCostLabel" text="Total Cost: ₪0.00"
+                           style="-fx-text-fill: #D4AF37; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <!-- ══ MAIN TABLE: ALL PURCHASE ITEMS ══ -->
+                <VBox spacing="12"
+                      style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
+                         -fx-border-radius: 12; -fx-background-radius: 12;">
+                    <padding><Insets bottom="24" left="24" right="24" top="24"/></padding>
+
+                    <Label text="All Purchase Items"
+                           style="-fx-text-fill: #FFFFFF; -fx-font-size: 17px; -fx-font-weight: bold;
+                             -fx-border-color: transparent transparent #C5A059 transparent;
+                             -fx-border-width: 0 0 1 0; -fx-padding: 0 0 8 0;"/>
+
+                    <TableView fx:id="mainTable" prefHeight="300"
+                               style="-fx-background-color: #2A2F35;
+                                 -fx-control-inner-background: #2A2F35;
+                                 -fx-table-cell-border-color: #4B5563;
+                                 -fx-font-size: 13px;">
+                        <columns>
+                            <TableColumn fx:id="mainPurchaseCol" prefWidth="120" text="Purchase ID">
+                                <cellValueFactory><PropertyValueFactory property="purchaseId"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="mainProductCol" prefWidth="220" text="Product">
+                                <cellValueFactory><PropertyValueFactory property="productName"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="mainQuantityCol" prefWidth="100" text="Quantity">
+                                <cellValueFactory><PropertyValueFactory property="quantity"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="mainCostCol" prefWidth="140" text="Cost/Item (₪)">
+                                <cellValueFactory><PropertyValueFactory property="costPerItem"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="mainTotalCol" prefWidth="140" text="Line Total (₪)">
+                                <cellValueFactory><PropertyValueFactory property="totalCost"/></cellValueFactory>
+                            </TableColumn>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
