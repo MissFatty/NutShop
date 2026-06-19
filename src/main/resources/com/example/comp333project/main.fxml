@@ -28,7 +28,7 @@
                  tabClosingPolicy="UNAVAILABLE"
                  style="-fx-background-color: #C5A059; -fx-tab-min-width: 140px;">
 
-            <!-- YOUR TABS -->
+            <!-- Ramzi TABS -->
             <Tab text="👤  Customers">
                 <fx:include source="customer.fxml" />
             </Tab>
@@ -53,8 +53,15 @@
                 <fx:include source="review.fxml" />
             </Tab>
 
+            <Tab text="🛒  Purchases">
+                <fx:include source="purchase.fxml" />
+            </Tab>
 
-            <!-- PARTNER'S TABS -->
+            <Tab text="📋  Purchase Items">
+                <fx:include source="purchaseItems.fxml" />
+            </Tab>
+
+            <!-- amir tabs -->
             <Tab text="📋  Orders">
                 <fx:include source="order.fxml" />
             </Tab>
@@ -71,14 +78,9 @@
                 <fx:include source="warehouse.fxml" />
             </Tab>
 
-            <Tab text="🛒  Purchases">
-                <fx:include source="purchase.fxml" />
+            <Tab text="📊  Inventory">
+                <fx:include source="inventorymovement.fxml" />
             </Tab>
-
-            <Tab text="📋  Purchase Items">
-                <fx:include source="purchaseItems.fxml" />
-            </Tab>
-
 
         </TabPane>
     </center>
