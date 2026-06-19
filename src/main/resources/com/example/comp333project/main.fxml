@@ -28,6 +28,7 @@
                  tabClosingPolicy="UNAVAILABLE"
                  style="-fx-background-color: #C5A059; -fx-tab-min-width: 140px;">
 
+            <!-- YOUR TABS -->
             <Tab text="👤  Customers">
                 <fx:include source="customer.fxml" />
             </Tab>
@@ -36,7 +37,25 @@
                 <fx:include source="category.fxml" />
             </Tab>
 
-            <Tab text="📦  Orders">
+            <Tab text="🏭  Suppliers">
+                <fx:include source="supplier.fxml" />
+            </Tab>
+
+            <Tab text="📦  Products">
+                <fx:include source="product.fxml" />
+            </Tab>
+
+            <Tab text="🔗  Supplier Products">
+                <fx:include source="supplierproduct.fxml" />
+            </Tab>
+
+            <Tab text="⭐  Reviews">
+                <fx:include source="review.fxml" />
+            </Tab>
+
+
+            <!-- PARTNER'S TABS -->
+            <Tab text="📋  Orders">
                 <fx:include source="order.fxml" />
             </Tab>
 
@@ -51,6 +70,15 @@
             <Tab text="🏭  Warehouse">
                 <fx:include source="warehouse.fxml" />
             </Tab>
+
+            <Tab text="🛒  Purchases">
+                <fx:include source="purchase.fxml" />
+            </Tab>
+
+            <Tab text="📋  Purchase Items">
+                <fx:include source="purchaseItems.fxml" />
+            </Tab>
+
 
         </TabPane>
     </center>

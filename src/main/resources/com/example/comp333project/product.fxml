@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #C5A059;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.comp333project.product.ProductController">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12"
+              style="-fx-background-color: #78081C; -fx-border-color: #D4AF37; -fx-border-width: 0 0 2 0;">
+            <padding><Insets bottom="16" left="20" right="20" top="16"/></padding>
+            <Label text="PRODUCT MANAGEMENT"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" prefWidth="280" promptText="Search product..."
+                       style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A;
+                           -fx-border-color: #C5A059; -fx-border-radius: 6;
+                           -fx-background-radius: 6; -fx-font-size: 13px;"/>
+            <Button text="Search" onAction="#onSearch"
+                    style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF;
+                        -fx-font-weight: bold; -fx-background-radius: 6;
+                        -fx-cursor: hand; -fx-padding: 8 18;"/>
+            <Button text="Refresh" onAction="#onRefresh"
+                    style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF;
+                        -fx-font-weight: bold; -fx-background-radius: 6;
+                        -fx-cursor: hand; -fx-padding: 8 18;"/>
+        </HBox>
+    </top>
+
+    <!-- MAIN SCROLL AREA -->
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                    style="-fx-background-color: #C5A059; -fx-background: #C5A059;">
+            <VBox spacing="18">
+                <padding><Insets bottom="20" left="20" right="20" top="20"/></padding>
+
+                <!-- ══ PRODUCT FORM CARD ══ -->
+                <VBox spacing="16"
+                      style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
+                         -fx-border-radius: 12; -fx-background-radius: 12;">
+                    <padding><Insets bottom="24" left="24" right="24" top="24"/></padding>
+
+                    <Label text="Product Details"
+                           style="-fx-text-fill: #FFFFFF; -fx-font-size: 17px; -fx-font-weight: bold;
+                             -fx-border-color: transparent transparent #C5A059 transparent;
+                             -fx-border-width: 0 0 1 0; -fx-padding: 0 0 8 0;"/>
+
+                    <GridPane hgap="28" vgap="18">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="140"/>
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200"/>
+                            <ColumnConstraints minWidth="140"/>
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200"/>
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints minHeight="38"/>
+                            <RowConstraints minHeight="38"/>
+                            <RowConstraints minHeight="38"/>
+                            <RowConstraints minHeight="38"/>
+                        </rowConstraints>
+
+                        <!-- Row 0: ID + Disabled -->
+                        <Label text="Product ID:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="idField" editable="false"
+                                   style="-fx-background-color: #E5E7EB; -fx-text-fill: #4B5563;
+                                    -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                    -fx-background-radius: 6; -fx-font-size: 13px;"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <Label text="Disabled:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                        <CheckBox fx:id="disabledCheckBox" text="Mark as disabled"
+                                  style="-fx-text-fill: #E5E7EB; -fx-font-size: 13px;"
+                                  GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                        <!-- Row 1: Name + Category -->
+                        <Label text="Product Name:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <TextField fx:id="nameField" promptText="e.g. Roasted Almonds"
+                                   style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A;
+                                    -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                    -fx-background-radius: 6; -fx-font-size: 13px;"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                        <Label text="Category:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                        <ComboBox fx:id="categoryComboBox" maxWidth="Infinity"
+                                  promptText="Select category..."
+                                  style="-fx-background-color: #FFFFFF; -fx-font-size: 13px;
+                                   -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                   -fx-background-radius: 6;"
+                                  GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                        <!-- Row 2: Price + Stock -->
+                        <Label text="Price (₪):"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <TextField fx:id="priceField" promptText="e.g. 25.00"
+                                   style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A;
+                                    -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                    -fx-background-radius: 6; -fx-font-size: 13px;"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                        <Label text="Current Stock:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                        <TextField fx:id="stockField" promptText="e.g. 100"
+                                   style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A;
+                                    -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                    -fx-background-radius: 6; -fx-font-size: 13px;"
+                                   GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+                        <!-- Row 3: Description (spans full width) -->
+                        <Label text="Description:"
+                               style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold; -fx-font-size: 13px;"
+                               GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                        <TextField fx:id="descriptionField" promptText="Short product description..."
+                                   style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A;
+                                    -fx-border-color: #C5A059; -fx-border-radius: 6;
+                                    -fx-background-radius: 6; -fx-font-size: 13px;"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="3"
+                                   GridPane.columnSpan="3"/>
+                    </GridPane>
+
+                    <!-- ACTION BUTTONS -->
+                    <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 6 0 0 0;">
+                        <Button text="INSERT NEW" onAction="#onInsert"
+                                style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF;
+                                 -fx-font-weight: bold; -fx-font-size: 13px;
+                                 -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 10 20;"/>
+                        <Button text="UPDATE" onAction="#onUpdate"
+                                style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF;
+                                 -fx-font-weight: bold; -fx-font-size: 13px;
+                                 -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 10 20;"/>
+                        <Button text="DELETE" onAction="#onDelete"
+                                style="-fx-background-color: #5C0A15; -fx-text-fill: #FFFFFF;
+                                 -fx-font-weight: bold; -fx-font-size: 13px;
+                                 -fx-background-radius: 8; -fx-border-color: #C5A059;
+                                 -fx-border-radius: 8; -fx-cursor: hand; -fx-padding: 10 20;"/>
+                        <Button text="DISABLE" onAction="#onDisable"
+                                style="-fx-background-color: #4B5563; -fx-text-fill: #FFFFFF;
+                                 -fx-font-weight: bold; -fx-font-size: 13px;
+                                 -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 10 20;"/>
+                        <Button text="CLEAR" onAction="#onClear"
+                                style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF;
+                                 -fx-font-weight: bold; -fx-font-size: 13px;
+                                 -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 10 20;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="statusLabel"
+                               style="-fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- ══ PRODUCTS TABLE CARD ══ -->
+                <VBox spacing="12"
+                      style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
+                         -fx-border-radius: 12; -fx-background-radius: 12;">
+                    <padding><Insets bottom="24" left="24" right="24" top="24"/></padding>
+
+                    <Label text="Products Database View"
+                           style="-fx-text-fill: #FFFFFF; -fx-font-size: 17px; -fx-font-weight: bold;
+                             -fx-border-color: transparent transparent #C5A059 transparent;
+                             -fx-border-width: 0 0 1 0; -fx-padding: 0 0 8 0;"/>
+
+                    <TableView fx:id="productsTable" prefHeight="340"
+                               style="-fx-background-color: #2A2F35;
+                                 -fx-control-inner-background: #2A2F35;
+                                 -fx-table-cell-border-color: #4B5563;
+                                 -fx-font-size: 13px;">
+                        <columns>
+                            <TableColumn fx:id="idColumn" prefWidth="70" text="ID">
+                                <cellValueFactory><PropertyValueFactory property="productId"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="categoryColumn" prefWidth="160" text="Category">
+                                <cellValueFactory><PropertyValueFactory property="categoryName"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="nameColumn" prefWidth="200" text="Product Name">
+                                <cellValueFactory><PropertyValueFactory property="productName"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="priceColumn" prefWidth="100" text="Price (₪)">
+                                <cellValueFactory><PropertyValueFactory property="price"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="stockColumn" prefWidth="110" text="Stock">
+                                <cellValueFactory><PropertyValueFactory property="currentStock"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="descriptionColumn" prefWidth="280" text="Description">
+                                <cellValueFactory><PropertyValueFactory property="description"/></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="disabledColumn" prefWidth="90" text="Disabled">
+                                <cellValueFactory><PropertyValueFactory property="disabled"/></cellValueFactory>
+                            </TableColumn>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
