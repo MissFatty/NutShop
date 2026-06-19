@@ -51,4 +51,7 @@ module com.example.comp333project {
 
     exports com.example.comp333project.inventorymovement;
     opens com.example.comp333project.inventorymovement to javafx.fxml;
+
+    opens com.example.comp333project.dashboard to javafx.fxml;
+    exports com.example.comp333project.dashboard;
 }

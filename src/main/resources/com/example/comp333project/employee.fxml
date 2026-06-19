@@ -170,7 +170,7 @@
                        text="Employees Database View" />
 
                 <ScrollPane fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
-                    <TableView fx:id="employeesTable" prefHeight="300"
+                    <TableView fx:id="employeesTable" prefHeight="600"
                                style="-fx-background-color: #2A2F35; -fx-control-inner-background: #2A2F35;
                                  -fx-table-cell-border-color: #4B5563;">
                         <columns>

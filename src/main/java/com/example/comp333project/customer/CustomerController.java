@@ -17,8 +17,6 @@ public class CustomerController {
     @FXML private TextField firstNameField;
     @FXML private TextField secondNameField;
     @FXML private TextField emailField;
-    @FXML private TextField phoneNumberField;
-    @FXML private PasswordField passwordField;
     @FXML private DatePicker registrationDatePicker;
 
     @FXML private Label statusLabel;
@@ -28,7 +26,6 @@ public class CustomerController {
     @FXML private TableColumn<Customer, String> firstNameColumn;
     @FXML private TableColumn<Customer, String> secondNameColumn;
     @FXML private TableColumn<Customer, String> emailColumn;
-    @FXML private TableColumn<Customer, String> phoneNumberColumn;
     @FXML private TableColumn<Customer, LocalDate> registrationDateColumn;
 
     private final CustomerDAO dao = new CustomerDAO();
@@ -36,9 +33,7 @@ public class CustomerController {
 
     @FXML
     public void initialize() {
-
         loadCustomers();
-
 
         customersTable.getSelectionModel().selectedItemProperty().addListener(
                 (obs, oldSel, newSel) -> {
@@ -58,8 +53,6 @@ public class CustomerController {
         firstNameField.setText(c.getFirstName());
         secondNameField.setText(c.getSecondName());
         emailField.setText(c.getEmail());
-        phoneNumberField.setText(c.getPhoneNumber());
-        passwordField.setText(c.getPassword());
         registrationDatePicker.setValue(c.getRegistrationDate());
     }
 
@@ -68,18 +61,15 @@ public class CustomerController {
         firstNameField.clear();
         secondNameField.clear();
         emailField.clear();
-        phoneNumberField.clear();
-        passwordField.clear();
         registrationDatePicker.setValue(null);
         customersTable.getSelectionModel().clearSelection();
     }
 
     private boolean validateForm() {
         if (firstNameField.getText().isBlank() || secondNameField.getText().isBlank() ||
-                phoneNumberField.getText().isBlank() || emailField.getText().isBlank() ||
-                passwordField.getText().isBlank()) {
+                emailField.getText().isBlank()) {
             showAlert(Alert.AlertType.WARNING, "Missing Fields",
-                    "First Name, Second Name, Phone, Email, and Password are all required.");
+                    "First Name, Second Name and Email are all required.");
             return false;
         }
         if (!emailField.getText().matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
@@ -95,13 +85,9 @@ public class CustomerController {
         if (!validateForm()) return;
 
         Customer c = new Customer(
-                0,
                 firstNameField.getText().trim(),
                 secondNameField.getText().trim(),
-                passwordField.getText(),
-                phoneNumberField.getText().trim(),
-                emailField.getText().trim(),
-                null  // DB auto-sets to CURRENT_DATE
+                emailField.getText().trim()
         );
 
         if (dao.addCustomer(c)) {
@@ -110,7 +96,7 @@ public class CustomerController {
             setStatus("Customer added (ID: " + c.getId() + ")");
         } else {
             showAlert(Alert.AlertType.ERROR, "Error",
-                    "Failed to add customer. The email or phone may already exist.");
+                    "Failed to add customer. The email may already exist.");
         }
     }
 
@@ -126,8 +112,6 @@ public class CustomerController {
 
         selected.setFirstName(firstNameField.getText().trim());
         selected.setSecondName(secondNameField.getText().trim());
-        selected.setPassword(passwordField.getText());
-        selected.setPhoneNumber(phoneNumberField.getText().trim());
         selected.setEmail(emailField.getText().trim());
 
         if (dao.updateCustomer(selected)) {
@@ -176,7 +160,6 @@ public class CustomerController {
     private void onRefresh() {
         loadCustomers();
         clearForm();
-        //HI
     }
 
     @FXML
@@ -190,8 +173,7 @@ public class CustomerController {
         List<Customer> filtered = dao.getAllCustomers().stream()
                 .filter(c -> c.getFirstName().toLowerCase().contains(query) ||
                         c.getSecondName().toLowerCase().contains(query) ||
-                        c.getEmail().toLowerCase().contains(query) ||
-                        c.getPhoneNumber().contains(query))
+                        c.getEmail().toLowerCase().contains(query))
                 .collect(Collectors.toList());
 
         customerList.setAll(filtered);

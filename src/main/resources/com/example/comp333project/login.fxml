@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #C5A059;"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.comp333project.LoginController">
+
+    <center>
+        <HBox alignment="CENTER" spacing="40" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="80" left="120" right="120" top="80" />
+            </padding>
+
+            <!-- LEFT: BRAND -->
+            <VBox alignment="CENTER" spacing="24" prefWidth="380"
+                  style="-fx-background-color: #78081C;
+                         -fx-border-color: #D4AF37; -fx-border-width: 2;
+                         -fx-border-radius: 16; -fx-background-radius: 16;">
+                <padding>
+                    <Insets bottom="48" left="36" right="36" top="48" />
+                </padding>
+
+                <Label style="-fx-font-size: 32px; -fx-font-weight: 900;
+                              -fx-text-fill: #D4AF37; -fx-letter-spacing: 2px;"
+                       text="&#x2756;" />
+
+                <VBox spacing="6" alignment="CENTER">
+                    <Label style="-fx-font-size: 20px; -fx-font-weight: 900;
+                                  -fx-text-fill: #FFFFFF;"
+                           text="FAMILIES NUT SHOP" />
+                    <Label style="-fx-font-size: 12px; -fx-text-fill: #C5A059;"
+                           text="Sales Management System" />
+                </VBox>
+
+                <VBox spacing="14" alignment="CENTER_LEFT">
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-size: 14px;"
+                           text="🥜  Premium Nuts &amp; Chocolates" />
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-size: 14px;"
+                           text="🎁  Gift Boxes &amp; Occasions" />
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-size: 14px;"
+                           text="📦  Inventory &amp; Warehouse" />
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-size: 14px;"
+                           text="📊  Sales Analytics &amp; Reports" />
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <Label style="-fx-text-fill: #C5A059; -fx-font-size: 11px;"
+                       text="Ramallah, Rukab Street — Palestine" />
+            </VBox>
+
+            <!-- RIGHT: FORM -->
+            <VBox spacing="22" prefWidth="380"
+                  style="-fx-background-color: #78081C;
+                         -fx-border-color: #D4AF37; -fx-border-width: 2;
+                         -fx-border-radius: 16; -fx-background-radius: 16;">
+                <padding>
+                    <Insets bottom="48" left="36" right="36" top="48" />
+                </padding>
+
+                <VBox spacing="6">
+                    <Label style="-fx-text-fill: #D4AF37; -fx-font-size: 26px;
+                                  -fx-font-weight: 900;"
+                           text="Sign In" />
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-size: 13px;"
+                           text="Enter your credentials to access the system" />
+                </VBox>
+
+                <!-- First Name -->
+                <VBox spacing="8">
+                    <Label style="-fx-text-fill: #D4AF37; -fx-font-weight: bold;
+                                  -fx-font-size: 13px;"
+                           text="First Name" />
+                    <TextField fx:id="usernameField"
+                               promptText="Enter your first name..."
+                               style="-fx-background-color: #5A0614;
+                                      -fx-text-fill: #FFFFFF;
+                                      -fx-prompt-text-fill: #9CA3AF;
+                                      -fx-border-color: #D4AF37;
+                                      -fx-border-radius: 8; -fx-background-radius: 8;
+                                      -fx-padding: 12;" />
+                </VBox>
+
+                <!-- Password -->
+                <VBox spacing="8">
+                    <Label style="-fx-text-fill: #D4AF37; -fx-font-weight: bold;
+                                  -fx-font-size: 13px;"
+                           text="Password" />
+                    <PasswordField fx:id="passwordField"
+                                   promptText="••••••••"
+                                   style="-fx-background-color: #5A0614;
+                                          -fx-text-fill: #FFFFFF;
+                                          -fx-prompt-text-fill: #9CA3AF;
+                                          -fx-border-color: #D4AF37;
+                                          -fx-border-radius: 8; -fx-background-radius: 8;
+                                          -fx-padding: 12;" />
+                </VBox>
+
+                <!-- Sign In Button -->
+                <Button maxWidth="Infinity" onAction="#onLogin" text="SIGN IN"
+                        style="-fx-background-color: #D4AF37;
+                               -fx-text-fill: #78081C;
+                               -fx-font-weight: 900; -fx-font-size: 14px;
+                               -fx-background-radius: 10;
+                               -fx-padding: 13 14; -fx-cursor: hand;" />
+
+                <!-- Status -->
+                <Label fx:id="statusLabel"
+                       style="-fx-text-fill: #FBBF24; -fx-font-size: 12px;" />
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <Label style="-fx-text-fill: #9CA3AF; -fx-font-size: 11px;"
+                       text="Contact your administrator if you cannot log in." />
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

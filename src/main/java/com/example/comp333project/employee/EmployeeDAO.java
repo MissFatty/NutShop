@@ -119,7 +119,7 @@ public class EmployeeDAO {
     }
 
     public Employee authenticate(String firstName, String password) {
-        String sql = "SELECT * FROM Employee WHERE Employee_FName = ? AND Employee_Password = ?";
+        String sql = "SELECT * FROM Employee WHERE Employee_FName = ? AND Employee_Password = ? AND Employee_Role = 'Admin'";
 
         try {
             Connection conn = DataBaseConnection.getConnection();
