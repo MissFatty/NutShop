@@ -27,14 +27,12 @@
     <top>
         <HBox alignment="CENTER_LEFT" spacing="12"
               style="-fx-background-color: #78081C; -fx-border-color: #D4AF37; -fx-border-width: 0 0 2 0;">
-            <padding>
-                <Insets bottom="16" left="20" right="20" top="16" />
-            </padding>
+            <padding><Insets bottom="16" left="20" right="20" top="16" /></padding>
             <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF; -fx-letter-spacing: 1px;"
                    text="EMPLOYEE MANAGEMENT" />
             <Region HBox.hgrow="ALWAYS" />
             <TextField fx:id="searchField" prefWidth="260"
-                       promptText="Search by name or role..."
+                       promptText="Search by name, role or phone..."
                        style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A; -fx-prompt-text-fill: #757575;
                            -fx-border-color: #C5A059; -fx-border-radius: 6; -fx-background-radius: 6;" />
             <Button onAction="#onSearch" text="Search"
@@ -48,17 +46,13 @@
 
     <center>
         <VBox spacing="16">
-            <padding>
-                <Insets bottom="16" left="20" right="20" top="16" />
-            </padding>
+            <padding><Insets bottom="16" left="20" right="20" top="16" /></padding>
 
             <!-- FORM -->
             <VBox spacing="14"
                   style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
                       -fx-border-radius: 12; -fx-background-radius: 12;">
-                <padding>
-                    <Insets bottom="20" left="20" right="20" top="20" />
-                </padding>
+                <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
 
                 <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 16px; -fx-font-weight: bold;
                           -fx-border-color: transparent transparent #C5A059 transparent;
@@ -136,6 +130,13 @@
                                   -fx-border-radius: 6; -fx-background-radius: 6;"
                                 GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-weight: bold;" text="Phone Number:"
+                           GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                    <TextField fx:id="phoneField" promptText="Enter phone number..."
+                               style="-fx-background-color: #FFFFFF; -fx-text-fill: #1A1A1A;
+                                 -fx-prompt-text-fill: #9CA3AF; -fx-border-color: #C5A059;
+                                 -fx-border-radius: 6; -fx-background-radius: 6;"
+                               GridPane.columnIndex="3" GridPane.rowIndex="3" />
                 </GridPane>
 
                 <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 10 0 0 0;">
@@ -162,13 +163,9 @@
                   style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
                       -fx-border-radius: 12; -fx-background-radius: 12;"
                   VBox.vgrow="ALWAYS">
-                <padding>
-                    <Insets bottom="16" left="16" right="16" top="16" />
-                </padding>
-
+                <padding><Insets bottom="16" left="16" right="16" top="16" /></padding>
                 <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 16px; -fx-font-weight: bold;"
                        text="Employees Database View" />
-
                 <ScrollPane fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
                     <TableView fx:id="employeesTable" prefHeight="300"
                                style="-fx-background-color: #2A2F35; -fx-control-inner-background: #2A2F35;
@@ -177,26 +174,28 @@
                             <TableColumn fx:id="idColumn" prefWidth="75" text="ID">
                                 <cellValueFactory><PropertyValueFactory property="id" /></cellValueFactory>
                             </TableColumn>
-                            <TableColumn fx:id="firstNameColumn" prefWidth="130" text="First Name">
+                            <TableColumn fx:id="firstNameColumn" prefWidth="120" text="First Name">
                                 <cellValueFactory><PropertyValueFactory property="firstName" /></cellValueFactory>
                             </TableColumn>
-                            <TableColumn fx:id="secondNameColumn" prefWidth="130" text="Second Name">
+                            <TableColumn fx:id="secondNameColumn" prefWidth="120" text="Second Name">
                                 <cellValueFactory><PropertyValueFactory property="secondName" /></cellValueFactory>
                             </TableColumn>
-                            <TableColumn fx:id="roleColumn" prefWidth="130" text="Role">
+                            <TableColumn fx:id="roleColumn" prefWidth="120" text="Role">
                                 <cellValueFactory><PropertyValueFactory property="role" /></cellValueFactory>
                             </TableColumn>
-                            <TableColumn fx:id="salaryColumn" prefWidth="120" text="Salary (₪)">
+                            <TableColumn fx:id="salaryColumn" prefWidth="110" text="Salary (₪)">
                                 <cellValueFactory><PropertyValueFactory property="salary" /></cellValueFactory>
                             </TableColumn>
-                            <TableColumn fx:id="hireDateColumn" prefWidth="140" text="Hire Date">
+                            <TableColumn fx:id="hireDateColumn" prefWidth="130" text="Hire Date">
                                 <cellValueFactory><PropertyValueFactory property="hireDate" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="phoneColumn" prefWidth="130" text="Phone Number">
+                                <cellValueFactory><PropertyValueFactory property="phone" /></cellValueFactory>
                             </TableColumn>
                         </columns>
                     </TableView>
                 </ScrollPane>
             </VBox>
-
         </VBox>
     </center>
 </BorderPane>

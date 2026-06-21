@@ -8,13 +8,17 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class HelloApplication extends Application {
+
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("main.fxml"));
+        // Open login screen first
+        FXMLLoader fxmlLoader = new FXMLLoader(
+                HelloApplication.class.getResource("login.fxml")
+        );
         Scene scene = new Scene(fxmlLoader.load());
-        stage.setTitle("Sales Management System");
+        stage.setTitle("Sales Management System — Login");
         stage.setScene(scene);
-        stage.setMaximized(true);   // opens fullscreen
+        stage.setMaximized(true);
         stage.show();
     }
 }

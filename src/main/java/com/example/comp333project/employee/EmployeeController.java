@@ -20,6 +20,7 @@ public class EmployeeController {
     @FXML private ComboBox<String> roleCombo;
     @FXML private TextField salaryField;
     @FXML private DatePicker hireDatePicker;
+    @FXML private TextField phoneField;
 
     @FXML private Label statusLabel;
 
@@ -30,6 +31,7 @@ public class EmployeeController {
     @FXML private TableColumn<Employee, String> roleColumn;
     @FXML private TableColumn<Employee, Double> salaryColumn;
     @FXML private TableColumn<Employee, LocalDate> hireDateColumn;
+    @FXML private TableColumn<Employee, String> phoneColumn;
 
     private final EmployeeDAO dao = new EmployeeDAO();
     private final ObservableList<Employee> employeeList = FXCollections.observableArrayList();
@@ -63,6 +65,7 @@ public class EmployeeController {
         roleCombo.setValue(e.getRole());
         salaryField.setText(String.valueOf(e.getSalary()));
         hireDatePicker.setValue(e.getHireDate());
+        phoneField.setText(e.getPhone());
     }
 
     private void clearForm() {
@@ -73,13 +76,15 @@ public class EmployeeController {
         roleCombo.setValue(null);
         salaryField.clear();
         hireDatePicker.setValue(null);
+        phoneField.clear();
         employeesTable.getSelectionModel().clearSelection();
     }
 
     private boolean validateForm() {
         if (firstNameField.getText().isBlank() || secondNameField.getText().isBlank() ||
                 passwordField.getText().isBlank() || roleCombo.getValue() == null ||
-                salaryField.getText().isBlank() || hireDatePicker.getValue() == null) {
+                salaryField.getText().isBlank() || hireDatePicker.getValue() == null ||
+                phoneField.getText().isBlank()) {
             showAlert(Alert.AlertType.WARNING, "Missing Fields",
                     "All fields are required.");
             return false;
@@ -105,7 +110,8 @@ public class EmployeeController {
                 passwordField.getText(),
                 roleCombo.getValue(),
                 Double.parseDouble(salaryField.getText().trim()),
-                hireDatePicker.getValue()
+                hireDatePicker.getValue(),
+                phoneField.getText().trim()
         );
 
         if (dao.addEmployee(e)) {
@@ -133,6 +139,7 @@ public class EmployeeController {
         selected.setRole(roleCombo.getValue());
         selected.setSalary(Double.parseDouble(salaryField.getText().trim()));
         selected.setHireDate(hireDatePicker.getValue());
+        selected.setPhone(phoneField.getText().trim());
 
         if (dao.updateEmployee(selected)) {
             loadEmployees();
@@ -193,7 +200,8 @@ public class EmployeeController {
         List<Employee> filtered = dao.getAllEmployees().stream()
                 .filter(e -> e.getFirstName().toLowerCase().contains(query) ||
                         e.getSecondName().toLowerCase().contains(query) ||
-                        e.getRole().toLowerCase().contains(query))
+                        e.getRole().toLowerCase().contains(query) ||
+                        (e.getPhone() != null && e.getPhone().contains(query)))
                 .collect(Collectors.toList());
 
         employeeList.setAll(filtered);

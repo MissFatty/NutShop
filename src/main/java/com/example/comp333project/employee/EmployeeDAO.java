@@ -35,9 +35,7 @@ public class EmployeeDAO {
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setInt(1, id);
                 try (ResultSet rs = ps.executeQuery()) {
-                    if (rs.next()) {
-                        return mapResultSetToEmployee(rs);
-                    }
+                    if (rs.next()) return mapResultSetToEmployee(rs);
                 }
             }
         } catch (SQLException e) {
@@ -48,8 +46,10 @@ public class EmployeeDAO {
     }
 
     public boolean addEmployee(Employee employee) {
-        String sql = "INSERT INTO Employee (Employee_FName, Employee_SName, Employee_Password, Employee_Role, Employee_Salary, Employee_HireDate) " +
-                "VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO Employee " +
+                "(Employee_FName, Employee_SName, Employee_Password, " +
+                "Employee_Role, Employee_Salary, Employee_HireDate, Employee_Phone) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try {
             Connection conn = DataBaseConnection.getConnection();
@@ -60,13 +60,12 @@ public class EmployeeDAO {
                 ps.setString(4, employee.getRole());
                 ps.setDouble(5, employee.getSalary());
                 ps.setDate(6, Date.valueOf(employee.getHireDate()));
+                ps.setString(7, employee.getPhone());
 
                 int affected = ps.executeUpdate();
                 if (affected > 0) {
                     try (ResultSet keys = ps.getGeneratedKeys()) {
-                        if (keys.next()) {
-                            employee.setId(keys.getInt(1));
-                        }
+                        if (keys.next()) employee.setId(keys.getInt(1));
                     }
                     return true;
                 }
@@ -79,8 +78,9 @@ public class EmployeeDAO {
     }
 
     public boolean updateEmployee(Employee employee) {
-        String sql = "UPDATE Employee SET Employee_FName = ?, Employee_SName = ?, Employee_Password = ?, " +
-                "Employee_Role = ?, Employee_Salary = ?, Employee_HireDate = ? WHERE Employee_ID = ?";
+        String sql = "UPDATE Employee SET Employee_FName = ?, Employee_SName = ?, " +
+                "Employee_Password = ?, Employee_Role = ?, Employee_Salary = ?, " +
+                "Employee_HireDate = ?, Employee_Phone = ? WHERE Employee_ID = ?";
 
         try {
             Connection conn = DataBaseConnection.getConnection();
@@ -91,7 +91,8 @@ public class EmployeeDAO {
                 ps.setString(4, employee.getRole());
                 ps.setDouble(5, employee.getSalary());
                 ps.setDate(6, Date.valueOf(employee.getHireDate()));
-                ps.setInt(7, employee.getId());
+                ps.setString(7, employee.getPhone());
+                ps.setInt(8, employee.getId());
 
                 return ps.executeUpdate() > 0;
             }
@@ -119,7 +120,8 @@ public class EmployeeDAO {
     }
 
     public Employee authenticate(String firstName, String password) {
-        String sql = "SELECT * FROM Employee WHERE Employee_FName = ? AND Employee_Password = ?";
+        String sql = "SELECT * FROM Employee WHERE Employee_FName = ? " +
+                "AND Employee_Password = ? AND Employee_Role = 'Admin'";
 
         try {
             Connection conn = DataBaseConnection.getConnection();
@@ -127,9 +129,7 @@ public class EmployeeDAO {
                 ps.setString(1, firstName);
                 ps.setString(2, password);
                 try (ResultSet rs = ps.executeQuery()) {
-                    if (rs.next()) {
-                        return mapResultSetToEmployee(rs);
-                    }
+                    if (rs.next()) return mapResultSetToEmployee(rs);
                 }
             }
         } catch (SQLException e) {
@@ -147,7 +147,8 @@ public class EmployeeDAO {
                 rs.getString("Employee_Password"),
                 rs.getString("Employee_Role"),
                 rs.getDouble("Employee_Salary"),
-                rs.getDate("Employee_HireDate").toLocalDate()
+                rs.getDate("Employee_HireDate").toLocalDate(),
+                rs.getString("Employee_Phone")
         );
     }
 }

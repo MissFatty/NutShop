@@ -98,7 +98,7 @@
                 <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 16px; -fx-font-weight: bold;" text="Payments Database View" />
 
                 <ScrollPane fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
-                    <TableView fx:id="paymentsTable" prefHeight="300" style="-fx-background-color: #2A2F35; -fx-control-inner-background: #2A2F35; -fx-table-cell-border-color: #4B5563;">
+                    <TableView fx:id="paymentsTable" prefHeight="600" style="-fx-background-color: #2A2F35; -fx-control-inner-background: #2A2F35; -fx-table-cell-border-color: #4B5563;">
                         <columns>
                             <TableColumn fx:id="idColumn" prefWidth="90" text="Payment ID">
                                 <cellValueFactory><PropertyValueFactory property="id" /></cellValueFactory>

@@ -10,19 +10,23 @@ public class Employee {
     private String role;
     private double salary;
     private LocalDate hireDate;
+    private String phone;
 
     public Employee() {}
 
-    public Employee(String firstName, String secondName, String password, String role, double salary, LocalDate hireDate) {
+    public Employee(String firstName, String secondName, String password,
+                    String role, double salary, LocalDate hireDate, String phone) {
         this.firstName = firstName;
         this.secondName = secondName;
         this.password = password;
         this.role = role;
         this.salary = salary;
         this.hireDate = hireDate;
+        this.phone = phone;
     }
 
-    public Employee(int id, String firstName, String secondName, String password, String role, double salary, LocalDate hireDate) {
+    public Employee(int id, String firstName, String secondName, String password,
+                    String role, double salary, LocalDate hireDate, String phone) {
         this.id = id;
         this.firstName = firstName;
         this.secondName = secondName;
@@ -30,6 +34,7 @@ public class Employee {
         this.role = role;
         this.salary = salary;
         this.hireDate = hireDate;
+        this.phone = phone;
     }
 
     public int getId() { return id; }
@@ -52,6 +57,9 @@ public class Employee {
 
     public LocalDate getHireDate() { return hireDate; }
     public void setHireDate(LocalDate hireDate) { this.hireDate = hireDate; }
+
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
 
     public String getFullName() { return firstName + " " + secondName; }
 
