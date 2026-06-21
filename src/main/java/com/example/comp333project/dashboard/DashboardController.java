@@ -2,15 +2,12 @@ package com.example.comp333project.dashboard;
 
 import com.example.comp333project.Session;
 import javafx.application.Platform;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.chart.*;
 import javafx.scene.control.*;
 
 import java.util.List;
-import java.util.Map;
 
 public class DashboardController {
 
@@ -24,10 +21,11 @@ public class DashboardController {
     @FXML private Label welcomeLabel;
 
     // ─── CHARTS ───────────────────────────────────────────────
-    @FXML private AreaChart<String, Number> revenueMonthlyChart;
-    @FXML private LineChart<String, Number> customerGrowthChart;
-    @FXML private BarChart<String, Number> revenueByMethodChart;
-    @FXML private BarChart<String, Number> revenueByCategoryChart;
+    @FXML private AreaChart<String, Number>  revenueMonthlyChart;
+    @FXML private LineChart<String, Number>  customerGrowthChart;
+    @FXML private BarChart<String, Number>   revenueByCategoryChart;
+    @FXML private BarChart<String, Number>   warehouseStockChart;
+    @FXML private BarChart<String, Number>   employeePerformanceChart;
 
     @FXML
     public void initialize() {
@@ -44,19 +42,21 @@ public class DashboardController {
         setStatus("Loading…");
 
         Task<Void> task = new Task<>() {
-            DashboardDAO.Stats stats;
-            List<DashboardDAO.MonthlyRevenue> monthlyRevenue;
-            List<DashboardDAO.RevenueByMethod> revenueByMethod;
-            List<DashboardDAO.CustomerGrowth> customerGrowth;
-            List<DashboardDAO.CategoryRevenue> categoryRevenue;
+            DashboardDAO.Stats                    stats;
+            List<DashboardDAO.MonthlyRevenue>     monthlyRevenue;
+            List<DashboardDAO.CustomerGrowth>     customerGrowth;
+            List<DashboardDAO.CategoryRevenue>    categoryRevenue;
+            List<DashboardDAO.WarehouseStock>     warehouseStock;
+            List<DashboardDAO.EmployeePerformance> employeePerformance;
 
             @Override
             protected Void call() {
-                stats           = DashboardDAO.loadStats();
-                monthlyRevenue  = DashboardDAO.loadMonthlyRevenue();
-                revenueByMethod = DashboardDAO.loadRevenueByMethod();
-                customerGrowth  = DashboardDAO.loadCustomerGrowth();
-                categoryRevenue = DashboardDAO.loadRevenueByCategory();
+                stats               = DashboardDAO.loadStats();
+                monthlyRevenue      = DashboardDAO.loadMonthlyRevenue();
+                customerGrowth      = DashboardDAO.loadCustomerGrowth();
+                categoryRevenue     = DashboardDAO.loadRevenueByCategory();
+                warehouseStock      = DashboardDAO.loadWarehouseStockLevels();
+                employeePerformance = DashboardDAO.loadEmployeePerformance();
                 return null;
             }
 
@@ -65,9 +65,10 @@ public class DashboardController {
                 Platform.runLater(() -> {
                     updateKPIs(stats);
                     updateMonthlyRevenueChart(monthlyRevenue);
-                    updateRevenueByMethodChart(revenueByMethod);
                     updateCustomerGrowthChart(customerGrowth);
                     updateRevenueByCategoryChart(categoryRevenue);
+                    updateWarehouseStockChart(warehouseStock);
+                    updateEmployeePerformanceChart(employeePerformance);
                     setStatus("✅ Up to date");
                 });
             }
@@ -101,15 +102,6 @@ public class DashboardController {
         revenueMonthlyChart.getData().add(series);
     }
 
-    private void updateRevenueByMethodChart(List<DashboardDAO.RevenueByMethod> data) {
-        revenueByMethodChart.getData().clear();
-        XYChart.Series<String, Number> series = new XYChart.Series<>();
-        series.setName("Revenue by Payment Method");
-        for (DashboardDAO.RevenueByMethod item : data)
-            series.getData().add(new XYChart.Data<>(item.method, item.revenue));
-        revenueByMethodChart.getData().add(series);
-    }
-
     private void updateCustomerGrowthChart(List<DashboardDAO.CustomerGrowth> data) {
         customerGrowthChart.getData().clear();
         XYChart.Series<String, Number> series = new XYChart.Series<>();
@@ -126,6 +118,24 @@ public class DashboardController {
         for (DashboardDAO.CategoryRevenue item : data)
             series.getData().add(new XYChart.Data<>(item.category, item.revenue));
         revenueByCategoryChart.getData().add(series);
+    }
+
+    private void updateWarehouseStockChart(List<DashboardDAO.WarehouseStock> data) {
+        warehouseStockChart.getData().clear();
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+        series.setName("Total Stock Units");
+        for (DashboardDAO.WarehouseStock item : data)
+            series.getData().add(new XYChart.Data<>(item.warehouse, item.totalStock));
+        warehouseStockChart.getData().add(series);
+    }
+
+    private void updateEmployeePerformanceChart(List<DashboardDAO.EmployeePerformance> data) {
+        employeePerformanceChart.getData().clear();
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+        series.setName("Total Sales (₪)");
+        for (DashboardDAO.EmployeePerformance item : data)
+            series.getData().add(new XYChart.Data<>(item.employeeName, item.totalSales));
+        employeePerformanceChart.getData().add(series);
     }
 
     private void setStatus(String msg) {

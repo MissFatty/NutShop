@@ -3,7 +3,6 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.chart.*?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.control.cell.PropertyValueFactory?>
 <?import javafx.scene.layout.*?>
 
 <BorderPane style="-fx-background-color: #C5A059;"
@@ -15,9 +14,7 @@
         <HBox alignment="CENTER_LEFT" spacing="12"
               style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
                      -fx-border-width: 0 0 2 0;">
-            <padding>
-                <Insets bottom="16" left="20" right="20" top="16" />
-            </padding>
+            <padding><Insets bottom="16" left="20" right="20" top="16" /></padding>
             <Label style="-fx-font-size: 22px; -fx-font-weight: bold;
                           -fx-text-fill: #FFFFFF; -fx-letter-spacing: 1px;"
                    text="📊  DASHBOARD" />
@@ -26,8 +23,7 @@
                    style="-fx-text-fill: #D4AF37; -fx-font-weight: bold; -fx-font-size: 13px;" />
             <Button text="🔄 Refresh" onAction="#onRefresh"
                     style="-fx-background-color: #C5A059; -fx-text-fill: #FFFFFF;
-                           -fx-font-weight: bold; -fx-background-radius: 6;
-                           -fx-cursor: hand;" />
+                           -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" />
             <Label fx:id="statusLabel"
                    style="-fx-text-fill: #D4AF37; -fx-font-size: 12px;" />
         </HBox>
@@ -38,9 +34,7 @@
                     style="-fx-background: #C5A059; -fx-background-color: #C5A059;">
             <content>
                 <VBox spacing="16">
-                    <padding>
-                        <Insets bottom="16" left="20" right="20" top="16" />
-                    </padding>
+                    <padding><Insets bottom="16" left="20" right="20" top="16" /></padding>
 
                     <!-- ═══ KPI CARDS ═══ -->
                     <GridPane hgap="14" vgap="14">
@@ -52,7 +46,6 @@
                             <ColumnConstraints hgrow="ALWAYS" percentWidth="20" />
                         </columnConstraints>
 
-                        <!-- Total Customers -->
                         <VBox GridPane.columnIndex="0" spacing="6"
                               style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
                                      -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;">
@@ -64,7 +57,6 @@
                                    style="-fx-text-fill: #E5E7EB; -fx-font-size: 11px;" />
                         </VBox>
 
-                        <!-- Total Orders -->
                         <VBox GridPane.columnIndex="1" spacing="6"
                               style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
                                      -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;">
@@ -76,7 +68,6 @@
                                    style="-fx-text-fill: #E5E7EB; -fx-font-size: 11px;" />
                         </VBox>
 
-                        <!-- Total Revenue -->
                         <VBox GridPane.columnIndex="2" spacing="6"
                               style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
                                      -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;">
@@ -88,7 +79,6 @@
                                    style="-fx-text-fill: #E5E7EB; -fx-font-size: 11px;" />
                         </VBox>
 
-                        <!-- Products -->
                         <VBox GridPane.columnIndex="3" spacing="6"
                               style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
                                      -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;">
@@ -100,7 +90,6 @@
                                    style="-fx-text-fill: #E5E7EB; -fx-font-size: 11px;" />
                         </VBox>
 
-                        <!-- Suppliers -->
                         <VBox GridPane.columnIndex="4" spacing="6"
                               style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
                                      -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;">
@@ -113,7 +102,7 @@
                         </VBox>
                     </GridPane>
 
-                    <!-- ═══ CHARTS ROW 1 ═══ -->
+                    <!-- ═══ ROW 1: Monthly Revenue (full width) ═══ -->
                     <VBox spacing="10"
                           style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
                                  -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
@@ -127,29 +116,14 @@
                         </AreaChart>
                     </VBox>
 
-                    <!-- ═══ CHARTS ROW 2 ═══ -->
+                    <!-- ═══ ROW 2: Customer Growth + Revenue by Category ═══ -->
                     <GridPane hgap="16" vgap="16">
                         <columnConstraints>
                             <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
                             <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
                         </columnConstraints>
 
-                        <!-- Revenue by Payment Method -->
                         <VBox GridPane.columnIndex="0" spacing="10"
-                              style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
-                                     -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
-                            <Label text="💳  Revenue by Payment Method"
-                                   style="-fx-text-fill: #FFFFFF; -fx-font-size: 15px; -fx-font-weight: bold;" />
-                            <BarChart fx:id="revenueByMethodChart" prefHeight="260"
-                                      animated="false" legendVisible="false"
-                                      style="-fx-background-color: transparent;">
-                                <xAxis><CategoryAxis tickLabelFill="WHITE" /></xAxis>
-                                <yAxis><NumberAxis tickLabelFill="WHITE" label="Revenue (₪)" /></yAxis>
-                            </BarChart>
-                        </VBox>
-
-                        <!-- Customer Growth -->
-                        <VBox GridPane.columnIndex="1" spacing="10"
                               style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
                                      -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
                             <Label text="👥  Customer Growth"
@@ -161,21 +135,54 @@
                                 <yAxis><NumberAxis tickLabelFill="WHITE" label="New Customers" /></yAxis>
                             </LineChart>
                         </VBox>
+
+                        <VBox GridPane.columnIndex="1" spacing="10"
+                              style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
+                                     -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+                            <Label text="🗂️  Revenue by Category"
+                                   style="-fx-text-fill: #FFFFFF; -fx-font-size: 15px; -fx-font-weight: bold;" />
+                            <BarChart fx:id="revenueByCategoryChart" prefHeight="260"
+                                      animated="false" legendVisible="false"
+                                      style="-fx-background-color: transparent;">
+                                <xAxis><CategoryAxis tickLabelFill="WHITE" /></xAxis>
+                                <yAxis><NumberAxis tickLabelFill="WHITE" label="Revenue (₪)" /></yAxis>
+                            </BarChart>
+                        </VBox>
                     </GridPane>
 
-                    <!-- ═══ REVENUE BY CATEGORY ═══ -->
-                    <VBox spacing="10"
-                          style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
-                                 -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
-                        <Label text="🗂️  Revenue by Category"
-                               style="-fx-text-fill: #FFFFFF; -fx-font-size: 15px; -fx-font-weight: bold;" />
-                        <BarChart fx:id="revenueByCategoryChart" prefHeight="240"
-                                  animated="false" legendVisible="false"
-                                  style="-fx-background-color: transparent;">
-                            <xAxis><CategoryAxis tickLabelFill="WHITE" /></xAxis>
-                            <yAxis><NumberAxis tickLabelFill="WHITE" label="Revenue (₪)" /></yAxis>
-                        </BarChart>
-                    </VBox>
+                    <!-- ═══ ROW 3: Warehouse Stock + Employee Performance ═══ -->
+                    <GridPane hgap="16" vgap="16">
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
+                        </columnConstraints>
+
+                        <VBox GridPane.columnIndex="0" spacing="10"
+                              style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
+                                     -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+                            <Label text="🏭  Stock Levels per Warehouse"
+                                   style="-fx-text-fill: #FFFFFF; -fx-font-size: 15px; -fx-font-weight: bold;" />
+                            <BarChart fx:id="warehouseStockChart" prefHeight="260"
+                                      animated="false" legendVisible="false"
+                                      style="-fx-background-color: transparent;">
+                                <xAxis><CategoryAxis tickLabelFill="WHITE" /></xAxis>
+                                <yAxis><NumberAxis tickLabelFill="WHITE" label="Total Units" /></yAxis>
+                            </BarChart>
+                        </VBox>
+
+                        <VBox GridPane.columnIndex="1" spacing="10"
+                              style="-fx-background-color: #78081C; -fx-border-color: #D4AF37;
+                                     -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+                            <Label text="👷  Employee Performance"
+                                   style="-fx-text-fill: #FFFFFF; -fx-font-size: 15px; -fx-font-weight: bold;" />
+                            <BarChart fx:id="employeePerformanceChart" prefHeight="260"
+                                      animated="false" legendVisible="false"
+                                      style="-fx-background-color: transparent;">
+                                <xAxis><CategoryAxis tickLabelFill="WHITE" /></xAxis>
+                                <yAxis><NumberAxis tickLabelFill="WHITE" label="Total Sales (₪)" /></yAxis>
+                            </BarChart>
+                        </VBox>
+                    </GridPane>
 
                 </VBox>
             </content>
