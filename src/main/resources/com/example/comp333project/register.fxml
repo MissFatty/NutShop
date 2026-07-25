@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #C5A059;"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.comp333project.RegisterController">
+
+    <center>
+        <VBox alignment="CENTER" spacing="18" maxWidth="460"
+              style="-fx-background-color: #78081C;
+                     -fx-border-color: #D4AF37; -fx-border-width: 2;
+                     -fx-border-radius: 16; -fx-background-radius: 16;"
+              BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="40" left="40" right="40" top="40" />
+            </padding>
+
+            <VBox spacing="6" alignment="CENTER">
+                <Label style="-fx-text-fill: #D4AF37; -fx-font-size: 24px; -fx-font-weight: 900;"
+                       text="&#x2756;  Create Account" />
+                <Label style="-fx-text-fill: #E5E7EB; -fx-font-size: 12px;"
+                       text="Join Families Nut Shop and start shopping" />
+            </VBox>
+
+            <VBox spacing="8">
+                <Label style="-fx-text-fill: #D4AF37; -fx-font-weight: bold; -fx-font-size: 13px;"
+                       text="First Name" />
+                <TextField fx:id="firstNameField" promptText="Enter your first name..."
+                           style="-fx-background-color: #5A0614; -fx-text-fill: #FFFFFF;
+                                  -fx-prompt-text-fill: #9CA3AF; -fx-border-color: #D4AF37;
+                                  -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 11;" />
+            </VBox>
+
+            <VBox spacing="8">
+                <Label style="-fx-text-fill: #D4AF37; -fx-font-weight: bold; -fx-font-size: 13px;"
+                       text="Second Name" />
+                <TextField fx:id="secondNameField" promptText="Enter your second name..."
+                           style="-fx-background-color: #5A0614; -fx-text-fill: #FFFFFF;
+                                  -fx-prompt-text-fill: #9CA3AF; -fx-border-color: #D4AF37;
+                                  -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 11;" />
+            </VBox>
+
+            <VBox spacing="8">
+                <Label style="-fx-text-fill: #D4AF37; -fx-font-weight: bold; -fx-font-size: 13px;"
+                       text="Email" />
+                <TextField fx:id="emailField" promptText="name@example.com"
+                           style="-fx-background-color: #5A0614; -fx-text-fill: #FFFFFF;
+                                  -fx-prompt-text-fill: #9CA3AF; -fx-border-color: #D4AF37;
+                                  -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 11;" />
+            </VBox>
+
+            <VBox spacing="8">
+                <Label style="-fx-text-fill: #D4AF37; -fx-font-weight: bold; -fx-font-size: 13px;"
+                       text="Password" />
+                <PasswordField fx:id="passwordField" promptText="At least 6 characters..."
+                               style="-fx-background-color: #5A0614; -fx-text-fill: #FFFFFF;
+                                      -fx-prompt-text-fill: #9CA3AF; -fx-border-color: #D4AF37;
+                                      -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 11;" />
+            </VBox>
+
+            <VBox spacing="8">
+                <Label style="-fx-text-fill: #D4AF37; -fx-font-weight: bold; -fx-font-size: 13px;"
+                       text="Confirm Password" />
+                <PasswordField fx:id="confirmPasswordField" promptText="Repeat your password..."
+                               style="-fx-background-color: #5A0614; -fx-text-fill: #FFFFFF;
+                                      -fx-prompt-text-fill: #9CA3AF; -fx-border-color: #D4AF37;
+                                      -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 11;" />
+            </VBox>
+
+            <Button maxWidth="Infinity" onAction="#onRegister" text="CREATE ACCOUNT"
+                    style="-fx-background-color: #D4AF37; -fx-text-fill: #78081C;
+                           -fx-font-weight: 900; -fx-font-size: 14px;
+                           -fx-background-radius: 10; -fx-padding: 12 14; -fx-cursor: hand;" />
+
+            <Button maxWidth="Infinity" onAction="#onBackToLogin" text="BACK TO LOGIN"
+                    style="-fx-background-color: #5A0614; -fx-text-fill: #D4AF37;
+                           -fx-font-weight: 900; -fx-font-size: 13px;
+                           -fx-border-color: #D4AF37; -fx-border-radius: 10;
+                           -fx-background-radius: 10; -fx-padding: 11 14; -fx-cursor: hand;" />
+
+            <Label fx:id="statusLabel"
+                   style="-fx-text-fill: #FBBF24; -fx-font-size: 12px;" />
+        </VBox>
+    </center>
+</BorderPane>

@@ -87,7 +87,8 @@ public class CustomerController {
         Customer c = new Customer(
                 firstNameField.getText().trim(),
                 secondNameField.getText().trim(),
-                emailField.getText().trim()
+                emailField.getText().trim(),
+                "customer123"
         );
 
         if (dao.addCustomer(c)) {

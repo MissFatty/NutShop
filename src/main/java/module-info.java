@@ -54,4 +54,6 @@ module com.example.comp333project {
 
     opens com.example.comp333project.dashboard to javafx.fxml;
     exports com.example.comp333project.dashboard;
+    exports com.example.comp333project.shop;
+    opens com.example.comp333project.shop to javafx.fxml;
 }

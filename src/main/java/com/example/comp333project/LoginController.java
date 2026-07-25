@@ -1,5 +1,7 @@
 package com.example.comp333project;
 
+import com.example.comp333project.customer.Customer;
+import com.example.comp333project.customer.CustomerDAO;
 import com.example.comp333project.employee.Employee;
 import com.example.comp333project.employee.EmployeeDAO;
 import javafx.event.ActionEvent;
@@ -14,7 +16,8 @@ public class LoginController {
     @FXML private PasswordField passwordField;
     @FXML private Label statusLabel;
 
-    private final EmployeeDAO dao = new EmployeeDAO();
+    private final EmployeeDAO employeeDAO = new EmployeeDAO();
+    private final CustomerDAO customerAuthDAO = new CustomerDAO();
 
     @FXML
     private void onLogin(ActionEvent event) {
@@ -22,18 +25,34 @@ public class LoginController {
         String password = passwordField.getText() == null ? "" : passwordField.getText().trim();
 
         if (username.isEmpty() || password.isEmpty()) {
-            statusLabel.setText("Please enter your name and password.");
+            statusLabel.setText("Please enter your credentials.");
             return;
         }
 
-        Employee employee = dao.authenticate(username, password);
-
+        // 1) Try ADMIN login (first name + password)
+        Employee employee = employeeDAO.authenticate(username, password);
         if (employee != null) {
             Session.setEmployee(employee);
             statusLabel.setText("Welcome " + employee.getFullName());
-            SceneUtil.switchTo(event, "main.fxml", "Sales Management System — " + employee.getRole());
-        } else {
-            statusLabel.setText("Invalid credentials. Please try again.");
+            SceneUtil.switchTo(event, "main.fxml",
+                    "Sales Management System — " + employee.getRole());
+            return;
         }
+
+        // 2) Try CUSTOMER login (email + password)
+        Customer customer = customerAuthDAO.authenticate(username, password);
+        if (customer != null) {
+            Session.setCustomer(customer);
+            statusLabel.setText("Welcome " + customer.getFirstName());
+            SceneUtil.switchTo(event, "shop.fxml", "Families Nut Shop — Store");
+            return;
+        }
+
+        statusLabel.setText("Invalid credentials. Please try again.");
+    }
+
+    @FXML
+    private void onGoRegister(ActionEvent event) {
+        SceneUtil.switchTo(event, "register.fxml", "Families Nut Shop — Create Account");
     }
 }

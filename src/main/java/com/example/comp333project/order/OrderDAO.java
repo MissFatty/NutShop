@@ -8,7 +8,6 @@ import java.util.List;
 
 public class OrderDAO {
 
-    // ─── ORDER CRUD ───────────────────────────────────────────
 
     public List<Order> getAllOrders() {
         List<Order> orders = new ArrayList<>();
@@ -112,7 +111,6 @@ public class OrderDAO {
         return false;
     }
 
-    // ─── ORDER ITEMS CRUD ─────────────────────────────────────
 
     public List<OrderItem> getItemsByOrderId(int orderId) {
         List<OrderItem> items = new ArrayList<>();
@@ -179,7 +177,6 @@ public class OrderDAO {
         return false;
     }
 
-    // ─── MAPPERS ──────────────────────────────────────────────
 
     private Order mapResultSetToOrder(ResultSet rs) throws SQLException {
         return new Order(

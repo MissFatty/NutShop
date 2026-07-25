@@ -6,11 +6,8 @@
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane style="-fx-background-color: #C5A059;"
@@ -63,29 +60,29 @@
             </VBox>
 
             <!-- RIGHT: FORM -->
-            <VBox spacing="22" prefWidth="380"
+            <VBox spacing="20" prefWidth="380"
                   style="-fx-background-color: #78081C;
                          -fx-border-color: #D4AF37; -fx-border-width: 2;
                          -fx-border-radius: 16; -fx-background-radius: 16;">
                 <padding>
-                    <Insets bottom="48" left="36" right="36" top="48" />
+                    <Insets bottom="40" left="36" right="36" top="40" />
                 </padding>
 
                 <VBox spacing="6">
                     <Label style="-fx-text-fill: #D4AF37; -fx-font-size: 26px;
                                   -fx-font-weight: 900;"
                            text="Sign In" />
-                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-size: 13px;"
-                           text="Enter your credentials to access the system" />
+                    <Label style="-fx-text-fill: #E5E7EB; -fx-font-size: 12px;"
+                           text="Admins sign in with first name — customers with email" />
                 </VBox>
 
-                <!-- First Name -->
+                <!-- Username / Email -->
                 <VBox spacing="8">
                     <Label style="-fx-text-fill: #D4AF37; -fx-font-weight: bold;
                                   -fx-font-size: 13px;"
-                           text="First Name" />
+                           text="First Name / Email" />
                     <TextField fx:id="usernameField"
-                               promptText="Enter your first name..."
+                               promptText="Enter first name or email..."
                                style="-fx-background-color: #5A0614;
                                       -fx-text-fill: #FFFFFF;
                                       -fx-prompt-text-fill: #9CA3AF;
@@ -116,6 +113,15 @@
                                -fx-font-weight: 900; -fx-font-size: 14px;
                                -fx-background-radius: 10;
                                -fx-padding: 13 14; -fx-cursor: hand;" />
+
+                <!-- Create Account Button -->
+                <Button maxWidth="Infinity" onAction="#onGoRegister" text="CREATE CUSTOMER ACCOUNT"
+                        style="-fx-background-color: #5A0614;
+                               -fx-text-fill: #D4AF37;
+                               -fx-font-weight: 900; -fx-font-size: 13px;
+                               -fx-border-color: #D4AF37; -fx-border-radius: 10;
+                               -fx-background-radius: 10;
+                               -fx-padding: 12 14; -fx-cursor: hand;" />
 
                 <!-- Status -->
                 <Label fx:id="statusLabel"

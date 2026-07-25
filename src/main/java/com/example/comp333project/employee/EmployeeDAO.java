@@ -56,7 +56,7 @@ public class EmployeeDAO {
             try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
                 ps.setString(1, employee.getFirstName());
                 ps.setString(2, employee.getSecondName());
-                ps.setString(3, employee.getPassword());
+                ps.setString(3, com.example.comp333project.PasswordUtil.hash(employee.getPassword()));
                 ps.setString(4, employee.getRole());
                 ps.setDouble(5, employee.getSalary());
                 ps.setDate(6, Date.valueOf(employee.getHireDate()));
@@ -87,7 +87,7 @@ public class EmployeeDAO {
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, employee.getFirstName());
                 ps.setString(2, employee.getSecondName());
-                ps.setString(3, employee.getPassword());
+                ps.setString(3, com.example.comp333project.PasswordUtil.hash(employee.getPassword()));
                 ps.setString(4, employee.getRole());
                 ps.setDouble(5, employee.getSalary());
                 ps.setDate(6, Date.valueOf(employee.getHireDate()));
@@ -127,7 +127,7 @@ public class EmployeeDAO {
             Connection conn = DataBaseConnection.getConnection();
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, firstName);
-                ps.setString(2, password);
+                ps.setString(2, com.example.comp333project.PasswordUtil.hash(password));
                 try (ResultSet rs = ps.executeQuery()) {
                     if (rs.next()) return mapResultSetToEmployee(rs);
                 }

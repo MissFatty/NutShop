@@ -7,7 +7,6 @@ import java.util.*;
 
 public class DashboardDAO {
 
-    // ─── STATS ────────────────────────────────────────────────
     public static class Stats {
         public final int customers;
         public final int orders;
@@ -29,7 +28,8 @@ public class DashboardDAO {
             SELECT
                 (SELECT COUNT(*) FROM Customer)                             AS customers,
                 (SELECT COUNT(*) FROM `Order`)                              AS orders,
-                (SELECT COUNT(*) FROM Product WHERE Disabled_Product = 0)  AS products,
+                (SELECT COUNT(*) FROM Product WHERE Disabled_Produ
+                                                                  ct = 0)  AS products,
                 (SELECT SUM(PaymentAmount) FROM Payment)                    AS totalRevenue,
                 (SELECT COUNT(*) FROM Supplier WHERE Disabled_Supplier = 0) AS suppliers
             """;
@@ -54,7 +54,6 @@ public class DashboardDAO {
         }
     }
 
-    // ─── MONTHLY REVENUE ──────────────────────────────────────
     public static class MonthlyRevenue {
         public final String month;
         public final double revenue;
@@ -91,7 +90,6 @@ public class DashboardDAO {
         return result;
     }
 
-    // ─── CUSTOMER GROWTH ──────────────────────────────────────
     public static class CustomerGrowth {
         public final String month;
         public final int count;
@@ -128,7 +126,6 @@ public class DashboardDAO {
         return result;
     }
 
-    // ─── REVENUE BY CATEGORY ──────────────────────────────────
     public static class CategoryRevenue {
         public final String category;
         public final double revenue;
@@ -167,8 +164,6 @@ public class DashboardDAO {
         return result;
     }
 
-    // ─── WAREHOUSE STOCK LEVELS ───────────────────────────────
-    // NEW: replaces Revenue by Payment Method
     public static class WarehouseStock {
         public final String warehouse;
         public final int totalStock;
@@ -207,8 +202,7 @@ public class DashboardDAO {
         return result;
     }
 
-    // ─── EMPLOYEE PERFORMANCE ─────────────────────────────────
-    // NEW: total sales value per employee
+
     public static class EmployeePerformance {
         public final String employeeName;
         public final double totalSales;
